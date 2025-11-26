@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anita "Ani" Bodirogić – Osebna stran</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: #f5f5f7;
+      color: #1f2933;
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(12px);
+      color: #fff;
+    }
+
+    .nav-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+    }
+
+    nav a {
+      margin-left: 20px;
+      font-size: 0.9rem;
+      opacity: 0.85;
+    }
+
+    nav a:hover {
+      opacity: 1;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      background: rgba(59,130,246,0.12);
+      color: #1d4ed8;
+      margin-bottom: 12px;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 30px 20px 40px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      gap: 32px;
+      align-items: center;
+      padding: 30px 0 10px;
+    }
+
+    .hero h1 {
+      font-size: 2.2rem;
+      margin-bottom: 8px;
+    }
+
+    .hero-subtitle {
+      font-size: 1rem;
+      color: #4b5563;
+      margin-bottom: 16px;
+    }
+
+    .hero-meta {
+      font-size: 0.9rem;
+      color: #6b7280;
+      margin-bottom: 20px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .btn-primary {
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      border: none;
+      background: #0f172a;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    .btn-outline {
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      border: 1px solid #d1d5db;
+      background: #fff;
+      cursor: pointer;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.75rem;
+      color: #6b7280;
+    }
+
+    .hero-card {
+      background: #0f172a;
+      color: #e5e7eb;
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 18px 45px rgba(15,23,42,0.55);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background: radial-gradient(circle at top right, rgba(59,130,246,0.45), transparent 55%);
+      opacity: 0.9;
+    }
+
+    .hero-card-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-avatar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .hero-avatar img {
+      width: 60px;
+      height: 60px;
+      border-radius: 999px;
+      object-fit: cover;
+      border: 2px solid rgba(248,250,252,0.7);
+    }
+
+    .hero-avatar h3 {
+      font-size: 1rem;
+      margin-bottom: 2px;
+    }
+
+    .hero-avatar span {
+      font-size: 0.8rem;
+      color: #cbd5f5;
+    }
+
+    .hero-quote {
+      font-size: 0.9rem;
+      color: #e5e7eb;
+      margin-bottom: 14px;
+    }
+
+    .hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.7rem;
+    }
+
+    .hero-pill {
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(15,23,42,0.8);
+      border: 1px solid rgba(148,163,184,0.5);
+    }
+
+    section {
+      padding: 30px 0 10px;
+    }
+
+    section h2 {
+      font-size: 1.4rem;
+      margin-bottom: 14px;
+    }
+
+    .two-column {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      gap: 24px;
+    }
+
+    .muted {
+      color: #6b7280;
+      font-size: 0.95rem;
+    }
+
+    .pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #e5e7eb;
+      font-size: 0.8rem;
+      color: #374151;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+      margin-top: 10px;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 10px 25px rgba(15,23,42,0.06);
+      font-size: 0.9rem;
+    }
+
+    .card h3 {
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+
+    .card span {
+      display: block;
+      font-size: 0.8rem;
+      color: #9ca3af;
+      margin-bottom: 8px;
+    }
+
+    .timeline {
+      border-left: 2px solid #e5e7eb;
+      padding-left: 14px;
+      margin-top: 10px;
+    }
+
+    .timeline-item {
+      margin-bottom: 14px;
+      position: relative;
+      padding-left: 4px;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -15px;
+      top: 4px;
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #0f172a;
+    }
+
+    .timeline-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .timeline-meta {
+      font-size: 0.8rem;
+      color: #9ca3af;
+      margin-bottom: 4px;
+    }
+
+    .highlight {
+      background: #111827;
+      color: #e5e7eb;
+      border-radius: 16px;
+      padding: 16px;
+      font-size: 0.9rem;
+      margin-top: 8px;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      gap: 22px;
+      margin-top: 10px;
+    }
+
+    .contact-box {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 10px 25px rgba(15,23,42,0.06);
+      font-size: 0.9rem;
+    }
+
+    .contact-item {
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+    }
+
+    .contact-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #9ca3af;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.8rem;
+      color: #9ca3af;
+      padding: 16px 10px 24px;
+      border-top: 1px solid #e5e7eb;
+      margin-top: 30px;
+    }
+
+    @media (max-width: 900px) {
+      .hero,
+      .two-column,
+      .contact-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero {
+        padding-top: 20px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .nav-container {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+      }
+
+      nav {
+        display: flex;
+        gap: 12px;
+      }
+
+      .hero h1 {
+        font-size: 1.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="nav-container">
+    <div class="logo">ANITA "ANI" BODIROGIĆ</div>
+    <nav>
+      <a href="#o-meni">O meni</a>
+      <a href="#delo">Delo</a>
+      <a href="#osebno">Osebno</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" id="vrh">
+    <div>
+      <span class="tag">Ani • marketing & vsebina</span>
+      <h1>Anita "Ani" Bodirogić</h1>
+      <p class="hero-subtitle">
+        Marketing & komunikacija • industrijsko označevanje • ustvarjanje vsebin za podjetje Adheziv in osebno rast.
+      </p>
+      <p class="hero-meta">
+        Delujem v Celju in okolici. Združujem tehnični B2B svet (industrijsko označevanje, tiskalniki, laserji) z
+        bolj človeško platjo – odnosom, zgodbo in jasnim sporočilom.
+      </p>
+      <div class="hero-actions">
+        <a href="#kontakt"><button class="btn-primary">Piši mi</button></a>
+        <a href="#delo"><button class="btn-outline">Moje delo</button></a>
+      </div>
+      <div class="hero-tags">
+        <span>• B2B marketing</span>
+        <span>• LinkedIn & družbena omrežja</span>
+        <span>• tekst & prevodi</span>
+        <span>• video iz slik</span>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="hero-card-inner">
+        <div class="hero-avatar">
+          <!-- Tukaj zamenjaj "ani-profile.jpg" s svojo sliko -->
+          <img src="ani-profile.jpg" alt="Portret Ane Bodirogić" />
+          <div>
+            <h3>Ani v nekaj besedah</h3>
+            <span>kombinacija analitičnega in čutečega</span>
+          </div>
+        </div>
+        <p class="hero-quote">
+          Verjamem, da morata biti tudi industrija in tehnika predstavljeni človeško. Vsaka rešitev ima zgodbo – samo
+          pravilno jo je treba povedati.
+        </p>
+        <div class="hero-pills">
+          <span class="hero-pill">Adheziv d.o.o.</span>
+          <span class="hero-pill">CIJ in lasersko označevanje</span>
+          <span class="hero-pill">ESG & trajnost</span>
+          <span class="hero-pill">osebna rast & intuicija</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- O MENI -->
+  <section id="o-meni">
+    <div class="two-column">
+      <div>
+        <h2>O meni</h2>
+        <p class="muted">
+          Sem Ani – nekje med svetom industrije in svetom notranjega življenja. Čez dan skrbim za komunikacijo in
+          predstavitev rešitev na področju industrijskega označevanja v podjetju Adheziv, v ozadju pa me zanimajo
+          tudi odnosi, čustva, osebna rast in iskanje ravnotežja.
+        </p>
+        <p class="muted" style="margin-top: 10px;">
+          Rada imam jasnost, strukturo in konkretne podatke, hkrati pa cenim iskrenost, toplino in pristne pogovore.
+          Zelo mi je pomembno, da stvari, ki jih delam – od LinkedIn objav do emailov za stranke – zvenijo resnične
+          in profesionalne.
+        </p>
+        <div class="pill-list">
+          <span class="pill">marketing & pisanje</span>
+          <span class="pill">industrijsko označevanje</span>
+          <span class="pill">slovenščina / angleščina / hrvaščina</span>
+          <span class="pill">osebna rast</span>
+          <span class="pill">občutek za ljudi</span>
+        </div>
+      </div>
+      <div>
+        <h2>V čem sem dobra</h2>
+        <div class="cards">
+          <div class="card">
+            <h3>Besedilo, ki "zadiha"</h3>
+            <p>
+              Od formalnih emailov za direktorje do bolj prijaznih objav na družbenih omrežjih – znam prilagoditi ton,
+              da je hkrati profesionalen in človeški.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Prevedi & prilagodi</h3>
+            <p>
+              Prevajam in prilagajam vsebine med slovenščino in angleščino/hrvaščino – z občutkom za pomen, ne samo za
+              besede.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Organizacija & odgovornost</h3>
+            <p>
+              Ko nekaj prevzamem, me zanima, da je narejeno natančno, pravočasno in tako, da se lahko pod to
+              brez problema podpišem.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DELO -->
+  <section id="delo">
+    <h2>Moje delo & izkušnje</h2>
+    <div class="two-column">
+      <div>
+        <p class="muted">
+          Večino svojega časa posvečam podjetju Adheziv – specializirani smo za industrijsko označevanje (CIJ
+          tiskalniki, laserski sistemi, termotransfer, etiketiranje …). Moja vloga je kombinacija marketinga,
+          komunikacije, podpore prodaji in priprave vsebin.
+        </p>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-title">Adheziv d.o.o. – marketing & podpora prodaji</div>
+            <div class="timeline-meta">Celje • industrijsko označevanje</div>
+            <div class="muted" style="font-size:0.88rem;">
+              Priprava objav (LinkedIn, spletna stran), e-poštna komunikacija s partnerji in strankami, sodelovanje
+              pri predstavitvah, sejmih in materialih v več jezikih.
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-title">Delo z ljudmi & odnosi</div>
+            <div class="timeline-meta">stalno v ozadju</div>
+            <div class="muted" style="font-size:0.88rem;">
+              Zanimanje za psihologijo odnosov, iskrene pogovore, meje, občutke in to, kako ostati pri sebi tudi takrat,
+              ko je težko.
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="highlight">
+          <strong>Tipične stvari, ki jih delam:</strong><br /><br />
+          • priprava besedil za stranke (ponudbe, obvestila, predstavitve)<br />
+          • urejanje in prevajanje dokumentov (SL / EN / HR)<br />
+          • pomoč pri vizualnih materialih – od ideje do objave<br />
+          • iskanje načina, da tehnični podatki postanejo razumljivi in privlačni<br />
+          • skrb za to, da stvari, ki gredo iz podjetja, delujejo usklajeno in profesionalno
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OSEBNO -->
+  <section id="osebno">
+    <h2>Osebno</h2>
+    <div class="two-column">
+      <div>
+        <p class="muted">
+          Nisem samo služba. Rada imam trenutke miru, vikend pobeg, savno, jacuzzi, malo romantike – in vmes realnost,
+          kjer ni vedno lahko. Ne bežim pred težkimi pogovori, le želim si, da bi bili iskreni in spoštljivi.
+        </p>
+        <p class="muted" style="margin-top:10px;">
+          Zanimajo me sanje, simboli, astrologija in malo “nevidnih” plasti življenja. Hkrati pa sem na tleh – potrebujem
+          jasnost, konkretne korake in občutek, da ima vse skupaj smisel.
+        </p>
+      </div>
+      <div>
+        <div class="cards">
+          <div class="card">
+            <h3>Kar mi je pomembno</h3>
+            <p>Iskrenost, spoštovanje, trud. V odnosih, pri delu, pri sebi.</p>
+          </div>
+          <div class="card">
+            <h3>Kako me ljudje pogosto vidijo</h3>
+            <p>Občutljiva, a močna. Natančna, a človeška. Nekdo, ki res posluša.</p>
+          </div>
+          <div class="card">
+            <h3>Moj prostor za rast</h3>
+            <p>Naučiti se, da ni treba vedno vse reševati sama – in da je v redu, če včasih izberem sebe.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KONTAKT -->
+  <section id="kontakt">
+    <h2>Kontakt</h2>
+    <div class="contact-grid">
+      <div>
+        <p class="muted">
+          Če želiš z mano sodelovati, me povabiti v kak projekt, ali pa samo potrebuješ pomoč pri besedilu, prevodu ali
+          oblikovanju sporočila – me lahko kontaktiraš tukaj.
+        </p>
+        <p class="muted" style="margin-top:8px;">
+          Ne obljubim, da bom vedno takoj na voljo, obljubim pa, da bom iskrena in jasna.
+        </p>
+      </div>
+      <div class="contact-box">
+        <div class="contact-item">
+          <div class="contact-label">E-pošta</div>
+          <div><a href="mailto:anita.bodirogic@gmail.com">anita.bodirogic@gmail.com</a></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-label">Lokacija</div>
+          <div>Slovenija • Celje & okolica</div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-label">LinkedIn (predlog)</div>
+          <div>Dodaj povezavo do svojega profila, ko boš pripravljena 🙂</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  &copy; <span id="year"></span> Anita "Ani" Bodirogić. Vse pravice pridržane.
+</footer>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
